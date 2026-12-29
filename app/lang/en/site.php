@@ -1,0 +1,43 @@
+<?php
+
+// Short messages from the server. Page texts are in resources/js/lang.
+return [
+    'blocked' => 'Your account is blocked. Contact the administrator.',
+    'expired' => 'The page had expired. Please try again.',
+    'sign_in_first' => 'Sign in or create an account to view the courses.',
+    'reset_sent' => 'If there is an account with this email, we have sent it a link. Check your inbox.',
+    'verify_sent' => 'A new link has been sent.',
+    'verified' => 'Your email is confirmed.',
+    'verified_login' => 'Your email is confirmed. Now log in to your account.',
+    'verify_invalid' => 'The link is wrong or has expired. Log in and request a new one.',
+    'profile_saved' => 'Your details are saved.',
+    'password_saved' => 'Password updated. Sessions on other devices were closed.',
+    'enroll_first' => 'Enrol in the course first to open this lesson.',
+    'locked' => 'This part is still locked. Finish the earlier lessons first.',
+    'enrolled' => 'You are enrolled in the course.',
+    'no_attempts' => 'You have no attempts left for this test.',
+    'time_up' => 'Time is up. The answers you marked were submitted.',
+    'avatar_unreadable' => 'The photo could not be read. Choose another one.',
+    'google_failed' => 'Google sign-in did not work. Try again, or log in with your email and password.',
+    'google_staff' => 'Staff log in with email and password.',
+    'quiz_locked' => 'The test opens after the lessons. Finish this lesson first.',
+    'certificate_locked' => 'You get the certificate after finishing every lesson and passing every test.',
+    'advisor' => [
+        'soon' => 'The adviser will start working soon. It cannot answer questions yet.',
+        'closed' => 'The adviser is not available right now. Try again later.',
+        'busy' => 'There are many questions right now. Ask again in a minute.',
+        'limit' => 'You have used all :count questions for today. You can go on tomorrow.',
+        'guest_limit' => 'Guest questions for today have run out. Register to go on.',
+        'refused' => 'I cannot answer this question. Try asking it another way.',
+        'failed' => 'Could not get an answer. Ask again a little later.',
+    ],
+    'brand' => 'AI Kurs',
+    'certificate' => [
+        'title' => 'Certificate',
+        'text' => 'has completed this course and passed its tests:',
+        'score' => 'Test result: :n%',
+        'date' => 'Issued on',
+        'number' => 'Number',
+        'teacher' => 'Teacher',
+    ],
+];

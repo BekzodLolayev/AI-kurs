@@ -1,0 +1,11 @@
+.env
+.git
+app/.env
+app/vendor
+app/node_modules
+app/public/build
+app/storage/logs/*.log
+app/public/vendor
+
+admin-kirish.txt
+videolar

@@ -1,0 +1,288 @@
+@import 'tailwindcss';
+
+@source '../js/**/*.vue';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Ikki rejim faqat shu qiymatlar bilan farq qiladi, sahifalarda alohida "dark:" yozilmaydi. */
+:root {
+    color-scheme: light;
+    --fon: #f4f7ff;
+    --karta: #ffffff;
+    --sirt: #e6edff;
+    --siyoh: #0d1a3a;
+    --siyoh-2: #4b5a7d;
+    --chiziq: #c3d2f7;
+    --maydon: #7688b8;
+    --nur-1: #2450e6;
+    --nur-2: #0873c4;
+    --shula: #c9dbff;
+    --shula-2: #ded5ff;
+    --asosiy: #2450e6;
+    --asosiy-2: #1a3bb3;
+    --tun: #0d1a3a;
+    /* Tarmoqda oqadigan signallar. */
+    --signal-olov: #ff7a1a;
+    --signal-sariq: #e5a200;
+    --signal-yashil: #12a454;
+    --signal: var(--signal-olov);
+
+    --anor: #b81f55;
+    --anor-och: #ffe3ec;
+    --pista: #08684e;
+    --pista-och: #d9f5ea;
+    --zafar: #864d00;
+    --zafar-och: #ffedcf;
+    --nil: #2450e6;
+    --nil-och: #e0e9ff;
+}
+
+.dark {
+    color-scheme: dark;
+    --fon: #040a24;
+    --karta: #081645;
+    --sirt: #10246a;
+    --siyoh: #e8eeff;
+    --siyoh-2: #b4c8ff;
+    --chiziq: #24459c;
+    --maydon: #5a80e0;
+    --nur-1: #3d8bff;
+    --nur-2: #35d6ff;
+    --shula: #0b2a80;
+    --shula-2: #24157a;
+    --asosiy: #3563f5;
+    --asosiy-2: #2a50cf;
+    --tun: #0a1d5c;
+    --signal-olov: #ffa04d;
+    --signal-sariq: #ffd84a;
+    --signal-yashil: #46e08a;
+    --signal: var(--signal-olov);
+
+    --anor: #ff8fb3;
+    --anor-och: #45164a;
+    --pista: #5fdcb0;
+    --pista-och: #0a3d48;
+    --zafar: #ffc163;
+    --zafar-och: #42301f;
+    --nil: #8fb0ff;
+    --nil-och: #1a3890;
+}
+
+@theme inline {
+    --font-sans: 'Golos Text Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Tektur Variable', 'Golos Text Variable', ui-sans-serif, sans-serif;
+
+    --color-fon: var(--fon);
+    --color-karta: var(--karta);
+    --color-sirt: var(--sirt);
+    --color-siyoh: var(--siyoh);
+    --color-siyoh-2: var(--siyoh-2);
+    --color-chiziq: var(--chiziq);
+    --color-maydon: var(--maydon);
+    --color-nur-1: var(--nur-1);
+    --color-nur-2: var(--nur-2);
+    --color-asosiy: var(--asosiy);
+    --color-asosiy-2: var(--asosiy-2);
+    --color-tun: var(--tun);
+    --color-signal: var(--signal);
+
+    --color-anor: var(--anor);
+    --color-anor-och: var(--anor-och);
+    --color-pista: var(--pista);
+    --color-pista-och: var(--pista-och);
+    --color-zafar: var(--zafar);
+    --color-zafar-och: var(--zafar-och);
+    --color-nil: var(--nil);
+    --color-nil-och: var(--nil-och);
+}
+
+@layer base {
+    html {
+        scrollbar-color: var(--siyoh-2) var(--sirt);
+    }
+
+    body {
+        @apply bg-fon font-sans text-siyoh antialiased;
+        background-image:
+            radial-gradient(48rem 34rem at 0 0, var(--shula), transparent 70%), radial-gradient(44rem 44rem at 100% 46rem, var(--shula-2), transparent 70%);
+        background-repeat: no-repeat;
+    }
+
+    h1,
+    h2,
+    h3 {
+        @apply font-display text-balance;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--nil);
+        outline-offset: 3px;
+    }
+
+    ::selection {
+        @apply bg-asosiy text-white;
+    }
+
+    button:not(:disabled) {
+        cursor: pointer;
+    }
+}
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-3 rounded-full px-6 py-3 text-center font-semibold text-white disabled:opacity-60;
+    background: linear-gradient(100deg, #1274e0, #2450e6 55%, #5b35d8);
+    box-shadow: 0 0 24px -6px #2f8dff;
+    transition: box-shadow 0.2s;
+
+    &:hover:not(:disabled),
+    .group:hover & {
+        box-shadow: 0 0 34px -2px #35a0ff;
+    }
+}
+
+/* Ikkinchi darajali tugma. */
+@utility btn-2 {
+    @apply inline-flex items-center justify-center gap-3 rounded-full border-[1.5px] border-nur-1 bg-karta px-6 py-3 text-center font-medium text-siyoh disabled:opacity-60;
+    transition: box-shadow 0.2s;
+
+    &:hover:not(:disabled) {
+        box-shadow: 0 0 26px -4px var(--nur-1);
+    }
+}
+
+/* Asosiy karta: butun saytda bitta shakl. */
+@utility quti {
+    @apply rounded-2xl border border-chiziq bg-karta;
+    background-image: linear-gradient(180deg, color-mix(in srgb, var(--shula) 38%, transparent), transparent 70%);
+    box-shadow: 0 20px 50px -36px var(--nur-1);
+}
+
+/* Sichqoncha borganda ko'tarilib, chetlari yonadigan karta. */
+@utility kotariladi {
+    transition:
+        translate 0.25s,
+        border-color 0.25s,
+        box-shadow 0.25s;
+
+    &:hover {
+        translate: 0 -4px;
+        border-color: var(--nur-1);
+        box-shadow: 0 18px 44px -18px var(--nur-1);
+
+        @media (prefers-reduced-motion: reduce) {
+            translate: none;
+        }
+    }
+}
+
+/* Belgi turadigan nurli katakcha. */
+@utility belgi {
+    border: 1px solid var(--chiziq);
+    background: linear-gradient(145deg, var(--shula), var(--karta));
+    box-shadow:
+        inset 0 0 18px color-mix(in srgb, var(--nur-1) 22%, transparent),
+        0 0 22px color-mix(in srgb, var(--nur-1) 22%, transparent);
+}
+
+@utility nurli-matn {
+    @apply bg-linear-to-r from-nur-1 to-nur-2 bg-clip-text text-transparent;
+}
+
+/* Dars matni Markdown'dan keladi, unga sinf berib bo'lmaydi. */
+@layer components {
+    .matn {
+        @apply text-lg leading-relaxed wrap-break-word;
+
+        > * + * {
+            @apply mt-5;
+        }
+        h1,
+        h2,
+        h3 {
+            @apply mt-10 text-2xl font-bold;
+        }
+        h3 {
+            @apply text-xl;
+        }
+        ul,
+        ol {
+            @apply list-disc space-y-2 pl-6;
+        }
+        ol {
+            @apply list-decimal;
+        }
+        a {
+            @apply font-medium text-nil underline underline-offset-4;
+        }
+        blockquote {
+            @apply rounded-xl bg-nil-och px-5 py-4;
+        }
+        code {
+            @apply rounded-md bg-sirt px-1.5 py-0.5 text-base;
+        }
+        pre {
+            @apply relative overflow-x-auto rounded-2xl border border-chiziq bg-[#071340] p-5 text-white;
+            tab-size: 4;
+        }
+        pre code {
+            @apply bg-transparent p-0 leading-relaxed;
+        }
+        table {
+            @apply block overflow-x-auto text-base;
+        }
+        th,
+        td {
+            @apply border border-chiziq px-3 py-2 text-left align-top;
+        }
+        img {
+            @apply max-w-full rounded-2xl;
+        }
+    }
+
+    /* Kod bloki ikkala rejimda ham to'q fonda. */
+    .hljs-comment,
+    .hljs-quote {
+        color: #a3b1d6;
+    }
+    .hljs-keyword,
+    .hljs-selector-tag,
+    .hljs-literal,
+    .hljs-name {
+        color: #8fb0ff;
+    }
+    .hljs-string,
+    .hljs-attr,
+    .hljs-addition {
+        color: #5fdcb0;
+    }
+    .hljs-number,
+    .hljs-built_in,
+    .hljs-type,
+    .hljs-symbol {
+        color: #ffc163;
+    }
+    .hljs-title,
+    .hljs-variable,
+    .hljs-attribute,
+    .hljs-deletion {
+        color: #ff9fbd;
+    }
+}
+
+@keyframes signal {
+    from {
+        stroke-dashoffset: 100;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

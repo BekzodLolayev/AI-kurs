@@ -1,0 +1,43 @@
+<?php
+
+// Serverdan keladigan qisqa xabarlar. Sahifa matnlari resources/js/lang ichida.
+return [
+    'blocked' => 'Hisobingiz bloklangan. Administratorga murojaat qiling.',
+    'expired' => "Sahifa eskirib qolgan edi. Qayta urinib ko'ring.",
+    'sign_in_first' => "Kurslarni ko'rish uchun avval hisobingizga kiring yoki ro'yxatdan o'ting.",
+    'reset_sent' => 'Bu email bilan hisob bo\'lsa, unga havola yuborildi. Pochtangizni tekshiring.',
+    'verify_sent' => 'Yangi havola yuborildi.',
+    'verified' => 'Emailingiz tasdiqlandi.',
+    'verified_login' => 'Emailingiz tasdiqlandi. Endi hisobingizga kiring.',
+    'verify_invalid' => 'Havola eskirgan yoki noto\'g\'ri. Hisobingizga kirib, yangisini so\'rang.',
+    'profile_saved' => "Ma'lumotlar saqlandi.",
+    'password_saved' => 'Parol yangilandi. Boshqa qurilmalardagi seanslar yopildi.',
+    'enroll_first' => 'Bu darsni ochish uchun avval kursga yoziling.',
+    'locked' => 'Bu qism hali yopiq. Avval oldingi darslarni tugating.',
+    'enrolled' => 'Kursga yozildingiz.',
+    'no_attempts' => 'Bu testda urinishlaringiz tugagan.',
+    'time_up' => 'Vaqt tugadi. Belgilagan javoblaringiz topshirildi.',
+    'avatar_unreadable' => "Rasmni o'qib bo'lmadi. Boshqa rasm tanlang.",
+    'google_failed' => "Google orqali kirib bo'lmadi. Qayta urinib ko'ring yoki email va parol bilan kiring.",
+    'google_staff' => 'Xodimlar email va parol bilan kiradi.',
+    'quiz_locked' => 'Test darslar tugagach ochiladi. Avval shu darsni tugating.',
+    'certificate_locked' => "Sertifikat hamma dars tugatilib, hamma testdan o'tilgach beriladi.",
+    'advisor' => [
+        'soon' => 'Maslahatchi tez orada ishga tushadi. Hozircha savollarga javob bera olmaydi.',
+        'closed' => "Maslahatchi hozircha ishlamayapti. Keyinroq urinib ko'ring.",
+        'busy' => "Hozir savollar ko'p. Bir daqiqadan keyin qayta so'rang.",
+        'limit' => 'Bugungi :count ta savolingiz tugadi. Ertaga davom etasiz.',
+        'guest_limit' => "Mehmonlar uchun bugungi savollar tugadi. Ro'yxatdan o'tsangiz, davom eta olasiz.",
+        'refused' => "Bu savolga javob bera olmayman. Boshqacha so'rab ko'ring.",
+        'failed' => "Javob olib bo'lmadi. Birozdan keyin qayta so'rang.",
+    ],
+    'brand' => 'AI Kurs',
+    'certificate' => [
+        'title' => 'Sertifikat',
+        'text' => "quyidagi kursni to'liq o'tdi va testlarini topshirdi:",
+        'score' => 'Testlar natijasi: :n%',
+        'date' => 'Berilgan sana',
+        'number' => 'Raqami',
+        'teacher' => "O'qituvchi",
+    ],
+];

@@ -1,0 +1,104 @@
+name: ai-kurs-site
+
+services:
+  app:
+    build: .
+    image: ai-kurs-site:dev
+    container_name: ai-kurs-site
+    ports:
+      - "127.0.0.1:8200:8000"
+    environment:
+      APP_KEY: ${APP_KEY:?.env faylida APP_KEY yo'q}
+      # Sayt qaysi bazada ishlaydi: mysql yoki pgsql. Almashtirish tartibi: app/app/Console/Commands/CopyDatabase.php
+      SITE_DB: ${SITE_DB:?.env faylida SITE_DB yo'q}
+      MYSQL_HOST: mysql
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?}
+      MYSQL_USER: ${MYSQL_USER:?}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?}
+      POSTGRES_DB: ${POSTGRES_DB:?}
+      POSTGRES_USER: ${POSTGRES_USER:?}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      # Bo'sh bo'lsa, saytda Google tugmasi chiqmaydi.
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+    volumes:
+      - db_data:/var/lib/postgresql
+      - uploads:/srv/app/storage/app
+    depends_on:
+      mysql:
+        condition: service_healthy
+    stop_grace_period: 40s
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.4
+    container_name: ai-kurs-mysql
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_as_ci"]
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?}
+      MYSQL_USER: ${MYSQL_USER:?}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      # TCP orqali: birinchi ishga tushishdagi vaqtinchalik server tarmoqni ochmaydi.
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u $$MYSQL_USER -e 'select 1' $$MYSQL_DATABASE"]
+      interval: 10s
+      timeout: 5s
+      start_period: 2m
+      start_interval: 2s
+      retries: 6
+    stop_grace_period: 40s
+    restart: unless-stopped
+
+  # MySQL bazasini brauzerda ko'rish uchun: http://localhost:8203
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: ai-kurs-phpmyadmin
+    ports:
+      - "127.0.0.1:8203:80"
+    environment:
+      PMA_HOST: mysql
+      UPLOAD_LIMIT: 100M
+    depends_on:
+      - mysql
+    restart: unless-stopped
+
+  # PostgreSQL bazasini brauzerda ko'rish uchun: http://localhost:8202
+  pgadmin:
+    image: dpage/pgadmin4:9
+    container_name: ai-kurs-pgadmin
+    ports:
+      - "127.0.0.1:8202:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:?.env faylida PGADMIN_EMAIL yo'q}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:?.env faylida PGADMIN_PASSWORD yo'q}
+      PGADMIN_DISABLE_POSTFIX: "1"
+      PGPASS_FILE: /tmp/pgpass
+    configs:
+      - source: pgadmin_servers
+        target: /pgadmin4/servers.json
+      - source: pgadmin_pass
+        target: /tmp/pgpass
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - app
+    restart: unless-stopped
+
+configs:
+  pgadmin_servers:
+    content: |
+      {"Servers": {"1": {"Name": "AI Kurs", "Group": "Servers", "Host": "app", "Port": 5432,
+        "MaintenanceDB": "${POSTGRES_DB}", "Username": "${POSTGRES_USER}",
+        "ConnectionParameters": {"sslmode": "prefer", "passfile": "/.pgpass"}}}}
+  pgadmin_pass:
+    content: |
+      app:5432:*:${POSTGRES_USER}:${POSTGRES_PASSWORD}
+
+volumes:
+  db_data:
+  mysql_data:
+  uploads:
+  pgadmin_data:

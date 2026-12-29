@@ -1,0 +1,12 @@
+{
+    "Unauthorized": "Сначала войдите в систему",
+    "Forbidden": "Эта страница вам недоступна",
+    "This action is unauthorized.": "У вас нет прав на это действие",
+    "Not Found": "Страница не найдена",
+    "Page Expired": "Страница устарела, обновите её",
+    "Too Many Requests": "Слишком много запросов, попробуйте чуть позже",
+    "Server Error": "На сервере произошла ошибка",
+    "Service Unavailable": "Сайт временно недоступен",
+    "If you're having trouble clicking the \":actionText\" button, copy and paste the URL below\ninto your web browser:": "Если кнопка «:actionText» не работает, скопируйте эту ссылку в браузер:",
+    "All rights reserved.": "Все права защищены."
+}
